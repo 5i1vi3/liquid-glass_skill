@@ -1,0 +1,17 @@
+// !$*UTF8*$!
+{ archiveVersion = 1; classes = {}; objectVersion = 77; objects = {
+A1 = {isa = PBXProject; buildConfigurationList = A2; compatibilityVersion = "Xcode 16.0"; mainGroup = A3; productRefGroup = A4; targets = (A5); attributes = {BuildIndependentTargetsInParallel = 1;}; developmentRegion = en; knownRegions = (en, Base); };
+A3 = {isa = PBXGroup; children = (B1, B2, A4); sourceTree = "<group>"; };
+A4 = {isa = PBXGroup; children = (A6); name = Products; sourceTree = "<group>"; };
+B1 = {isa = PBXFileSystemSynchronizedRootGroup; path = CrystalDemo; sourceTree = "<group>"; };
+B2 = {isa = PBXFileSystemSynchronizedRootGroup; name = CrystalKit; path = "../skills/liquid-glass-swift/CrystalKit"; sourceTree = "<group>"; };
+A6 = {isa = PBXFileReference; explicitFileType = wrapper.application; path = CrystalDemo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+A5 = {isa = PBXNativeTarget; name = CrystalDemo; productName = CrystalDemo; productReference = A6; productType = "com.apple.product-type.application"; buildConfigurationList = A7; buildPhases = (C1, C2, C3); buildRules = (); dependencies = (); fileSystemSynchronizedGroups = (B1, B2); };
+C1 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); };
+C2 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); };
+C3 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); };
+A2 = {isa = XCConfigurationList; buildConfigurations = (D1); defaultConfigurationName = Debug; };
+A7 = {isa = XCConfigurationList; buildConfigurations = (D2); defaultConfigurationName = Debug; };
+D1 = {isa = XCBuildConfiguration; name = Debug; buildSettings = {SDKROOT = auto; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx"; IPHONEOS_DEPLOYMENT_TARGET = 17.0; MACOSX_DEPLOYMENT_TARGET = 14.0; SWIFT_VERSION = 6.0; ONLY_ACTIVE_ARCH = YES; }; };
+D2 = {isa = XCBuildConfiguration; name = Debug; buildSettings = {PRODUCT_NAME = "$(TARGET_NAME)"; PRODUCT_BUNDLE_IDENTIFIER = local.crystal.demo; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_UILaunchScreen_Generation = YES; TARGETED_DEVICE_FAMILY = "1,2"; CODE_SIGN_STYLE = Automatic; "CODE_SIGN_IDENTITY[sdk=macosx*]" = "-"; SWIFT_EMIT_LOC_STRINGS = NO; ENABLE_DEBUG_DYLIB = NO; }; };
+}; rootObject = A1; }

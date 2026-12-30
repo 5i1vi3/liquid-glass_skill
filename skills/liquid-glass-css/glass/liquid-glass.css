@@ -1,0 +1,105 @@
+/* Liquid Glass: styles for liquid-glass.js. Tokens first; change those, not the rules.
+   Nothing here is newer than Safari 16.1 (macOS 13.0). */
+:root{
+  /* optics, read by the script. depth: bend. bevel: width of the shoulder in px. frost: leave at 0 */
+  --lg-depth:1.35;--lg-bevel:18;--lg-dispersion:.9;--lg-rim:1.25;--lg-zoom:1;--lg-lift:.05;--lg-shadow:.6;--lg-frost:0;
+  --lg-tint:transparent;                          /* colour inside the glass */
+  --lg-edge:transparent;                          /* colour of the light on the rim. Clear keeps it white with a hint of blue */
+  --lg-menu-tint:rgba(16,16,28,.66);              /* enough to read a menu over text */
+  --lg-solid:#26262e;                             /* replaces the glass under Reduce Transparency */
+  --lg-ink:#f5f4f1;--lg-accent:#3d9bff;--lg-focus:var(--lg-accent);
+  --lg-pill:rgba(255,255,255,.17);                /* the chosen segment at rest */
+  --lg-pill-edge:rgba(255,255,255,.34);
+  --lg-rail:rgba(150,150,165,.42);--lg-knob:#fff;--lg-mark:rgba(255,255,255,.16);--lg-on:#34c759;
+  --lg-ring:#ffd9a0;--lg-ring-disc:#060403;        /* the eclipse of a theme switch (data-lg-ring): metal and disc */
+  --lg-neon:#54f0bd;--lg-neon-core:#d9fff1;        /* night glow (data-lg-neon): the glow and the bright line inside it */
+  --lg-light:#fff3e2;                              /* light that follows the pointer (data-lg-light) */
+}
+[data-lg-tone=light]{
+  --lg-shadow:.5;--lg-lift:.16;--lg-menu-tint:rgba(255,253,249,.72);--lg-solid:#fff;--lg-ink:#1e1b18;
+  --lg-ring:#d9912f;--lg-neon:#00a878;--lg-neon-core:#007a57;--lg-light:#fff;
+  --lg-pill:rgba(255,255,255,.62);--lg-pill-edge:rgba(60,45,30,.20);--lg-rail:rgba(110,100,90,.30);--lg-mark:rgba(60,45,30,.11);
+}
+
+/* a host of glass */
+.lg{position:relative;isolation:isolate;border:0;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.lg:active{transform:none!important}              /* glass swells under a finger, it never shrinks */
+.lg-pane{color:var(--lg-tint);outline:0 none var(--lg-edge);z-index:-1}
+.lg-lens{z-index:3;color:transparent;--lg-depth:1.2;--lg-bevel:100;--lg-dispersion:1.2;--lg-rim:1.15;--lg-zoom:1.2;--lg-lift:.08;--lg-shadow:.7}
+
+/* buttons */
+.lg-press{--lg-bevel:14;--lg-depth:.9}         /* a short reach, so they don't pick up the text beside them */
+.lg-button,.lg-select{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;margin:0;border:0;border-radius:99px;min-height:40px;padding:0 20px;font:inherit;font-weight:500;line-height:1;color:var(--lg-ink);background:none;cursor:pointer;white-space:nowrap;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.lg-round{width:44px;min-height:44px;padding:0}
+.lg-strong{--lg-depth:1.7;--lg-bevel:22;--lg-dispersion:1.4;--lg-rim:1.45}
+:is(.lg-button,.lg-select):disabled{opacity:.45;cursor:default}
+.lg-button svg,.lg-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lg-button[hidden],.lg-select[hidden],.lg-range[hidden],.lg-switch[hidden]{display:none!important}
+
+/* one visible focus ring, always outside the glass */
+:is(.lg-button,.lg-select,.lg-track button,.lg-track [role=tab],.lg-track [role=radio]):focus-visible,.lg-keys :is(button,[role=tab],[role=radio]):focus{outline:2px solid var(--lg-focus);outline-offset:2px;border-radius:99px}
+.lg-range:focus-within:has(:focus-visible),.lg-switch:focus-within:has(:focus-visible){outline:2px solid var(--lg-focus);outline-offset:3px;border-radius:99px}
+
+.lg-quiet:focus-visible{outline:none!important}    /* opened with the pointer: the open menu shows where you are */
+
+/* segmented controls and tab bars */
+.lg-track{display:inline-flex;flex:none;padding:4px;border-radius:99px;touch-action:pan-y;-webkit-user-select:none;user-select:none;--lg-lift:.07}
+.lg-track :is(button,[role=tab],[role=radio]){appearance:none;-webkit-appearance:none;border:0;background:none;font:inherit;color:inherit;cursor:pointer;position:relative;z-index:1;border-radius:99px;white-space:nowrap}
+.lg-pill{position:absolute;left:0;top:0;z-index:0;border-radius:99px;pointer-events:none;background:var(--lg-pill);box-shadow:inset 0 0 0 .75px var(--lg-pill-edge),inset 0 1px 0 rgba(255,255,255,.28),0 2px 7px -2px rgba(0,0,0,.3)}
+.lg-ring{position:absolute;left:0;top:0;z-index:4;opacity:0;pointer-events:none;color:var(--lg-ring);background:var(--lg-ring-disc);background-clip:text;-webkit-background-clip:text}
+/* night glow */
+.lg-neon{position:absolute;left:0;top:0;z-index:4;border-radius:99px;pointer-events:none;border:1.3px solid var(--lg-neon-core);box-shadow:0 0 3px var(--lg-neon),0 0 9px var(--lg-neon),0 0 24px -2px var(--lg-neon),inset 0 0 3px var(--lg-neon),inset 0 0 11px -2px var(--lg-neon)}
+.lg-neon::before{content:"";position:absolute;inset:0;border-radius:inherit;opacity:.2;background:radial-gradient(90% 120% at 50% 115%,var(--lg-neon),transparent)}
+[data-lg-neon]{--lg-pill:rgba(255,255,255,.05);--lg-pill-edge:transparent}
+.lg-track[data-lg-neon] :is([aria-selected=true],[aria-pressed=true],[aria-checked=true]){color:var(--lg-ink)}
+.lg-wave{position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;overflow:visible;pointer-events:none}
+.lg-wave path{fill:none;stroke:var(--lg-neon);stroke-linejoin:round}.lg-wave .lg-core{stroke:var(--lg-neon-core)}.lg-wave .lg-wash{stroke:none;fill:var(--lg-neon);fill-opacity:.07}
+[data-lg-neon=wave]{--lg-rim:.3}[data-lg-neon=wave]>:is(.lg-pill,.lg-lens){visibility:hidden}
+.lg-empty>:is(.lg-pill,.lg-lens,.lg-neon,.lg-ring){visibility:hidden}
+.lg-tabs{color:var(--lg-ink);padding:5px}
+.lg-tabs :is(button,[role=tab]){flex:1;min-width:84px;min-height:52px;padding:6px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:600;line-height:1.2}
+.lg-tabs svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.lg-tabs [aria-selected=true]{color:var(--lg-accent)}
+
+/* slider and toggle: the real input lies on top, invisible */
+.lg-range,.lg-switch{position:relative;display:inline-block;vertical-align:middle;isolation:isolate}
+.lg-range{width:240px;height:40px}.lg-switch{width:62px;height:30px;flex:none}
+:is(.lg-range,.lg-switch)>:is(input,button){position:absolute;inset:0;width:100%!important;height:100%!important;min-height:0;margin:0;opacity:0;cursor:pointer;z-index:4}
+.lg-range input{appearance:none;-webkit-appearance:none;touch-action:pan-y}
+.lg-range input::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:40px}
+.lg-rail{position:absolute;pointer-events:none;border-radius:99px;background-color:var(--lg-rail)}
+.lg-range .lg-rail{left:0;top:50%;width:100%;height:7px;margin-top:-3.5px}.lg-range .lg-done{background-color:var(--lg-accent)}
+.lg-switch .lg-rail{inset:0;transition:background-color .25s}.lg-on .lg-rail{background-color:var(--lg-on)}
+:is(.lg-range,.lg-switch) .lg-pill{background:var(--lg-knob);box-shadow:0 1px 5px rgba(0,0,0,.28)}
+:is(.lg-range,.lg-switch) .lg-lens{--lg-zoom:1.3}
+.lg-off{opacity:.45}
+
+/* drop-downs */
+.lg-native{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;border:0!important;overflow:hidden!important;clip-path:inset(50%)!important;pointer-events:none!important}
+.lg-select{min-height:36px;padding:0 12px 0 16px;font-weight:inherit;max-width:100%}
+.lg-value{overflow:hidden;text-overflow:ellipsis;line-height:1.4}
+.lg-chevron{flex:none;width:10px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.65}
+.lg-menu{position:fixed;z-index:2147483000;display:flex;max-width:min(420px,calc(100vw - 16px));border-radius:20px;color:var(--lg-ink);font:15px/1.3 -apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;will-change:transform;-webkit-user-select:none;user-select:none;
+  --lg-tint:var(--lg-menu-tint);--lg-bevel:24;--lg-depth:1.5;--lg-dispersion:1.2;--lg-rim:1.3;--lg-shadow:.9}
+.lg-menu.lg{position:fixed}
+.lg-leaving{pointer-events:none}
+.lg-list{position:relative;flex:1;min-width:0;overflow-y:auto;overscroll-behavior:contain;padding:7px;scrollbar-width:none}.lg-list::-webkit-scrollbar{display:none}
+.lg-row{position:relative;display:flex;align-items:center;gap:10px;min-height:34px;padding:5px 34px 5px 13px;cursor:default;font-weight:500}
+.lg-row[aria-selected=true]::after{content:"";position:absolute;right:14px;top:50%;width:5px;height:10px;margin-top:-7px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:rotate(42deg)}
+.lg-row[aria-disabled=true]{opacity:.42}.lg-icon{display:flex}
+.lg-group{padding:9px 13px 3px;font-size:12px;font-weight:600;opacity:.66}
+.lg-line{height:1px;margin:6px 13px;background:currentColor;opacity:.18}
+.lg-mark{position:absolute;left:7px;right:7px;top:0;border-radius:13px;opacity:0;background:var(--lg-mark);box-shadow:inset 0 0 0 .75px var(--lg-pill-edge),inset 0 1px 0 rgba(255,255,255,.22)}
+
+/* Reduce Transparency. The attribute is for hosts such as WKWebView, where the media query does not exist. */
+@media (prefers-reduced-transparency:reduce){.lg-pane{background:var(--lg-solid)}.lg-menu{--lg-tint:transparent}}
+[data-lg-transparency=reduced] .lg-pane{background:var(--lg-solid)}[data-lg-transparency=reduced] .lg-menu{--lg-tint:transparent}
+/* a solid lens would hide the label under it, so there the pill does the work */
+@media (prefers-reduced-transparency:reduce){.lg-lens{display:none}.lg-pill{opacity:1!important}}
+[data-lg-transparency=reduced] .lg-lens{display:none}[data-lg-transparency=reduced] .lg-pill{opacity:1!important}
+/* Increase Contrast */
+@media (prefers-contrast:more){:root{--lg-pill-edge:currentColor}.lg-menu{--lg-tint:rgba(0,0,0,.9)}[data-lg-tone=light] .lg-menu{--lg-tint:rgba(255,255,255,.94)}.lg:not(.lg-menu)::after{content:""!important;display:block!important;position:absolute;inset:0;border-radius:inherit;border:1px solid var(--lg-ink);background:none;pointer-events:none;opacity:1}.lg-aim{text-decoration:underline}}
+[data-lg-contrast=more]{--lg-pill-edge:currentColor}[data-lg-contrast=more] .lg-menu{--lg-tint:rgba(0,0,0,.9)}[data-lg-contrast=more][data-lg-tone=light] .lg-menu{--lg-tint:rgba(255,255,255,.94)}   /* on the menu itself, so a page's own --lg-menu-tint can't undo it */
+[data-lg-contrast=more] .lg:not(.lg-menu)::after{content:""!important;display:block!important;position:absolute;inset:0;border-radius:inherit;border:1px solid var(--lg-ink);background:none;pointer-events:none;opacity:1}[data-lg-contrast=more] .lg-aim{text-decoration:underline}
+@media (forced-colors:active){.lg,.lg-menu{border:1px solid ButtonText;background:Canvas!important}.lg-pane,.lg-fx{display:none}.lg-aim{outline:2px solid Highlight;outline-offset:-2px}.lg-pill{border:1px solid Highlight;opacity:1!important}}
+@media print{.lg-pane,.lg-pill,.lg-fx{display:none}}

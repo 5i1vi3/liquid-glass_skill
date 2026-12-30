@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Liquid Glass CSS</title>
+<style>
+/* ---------- Cadenza's own styles, copied from Resources/index.html ---------- */
+@font-face{font-family:"Cadenza Serif";font-style:italic;src:local("Noto Serif Condensed Italic"),local("NotoSerif-CondensedItalic")}
+:root{color-scheme:dark;--bg:#070725;--ink:#f4f3ef;--num:#bee9e9;--line:#fad2a5;
+--soft:color-mix(in srgb,var(--ink) 64%,var(--bg));--rule:color-mix(in srgb,var(--ink) 16%,var(--bg));--halo:color-mix(in srgb,var(--num) 24%,transparent);--bad:#ff8b94;--lit:#fff;--glow:var(--num);--rim:#fff6ea;--sun:#ffd9a0}
+:root[data-look=facade]{color-scheme:light;--bg:#efe7da;--ink:#2a231d;--num:#2a231d;--line:#8a5a2b;--soft:#6d6154;--halo:#fffdf8;--bad:#a8182f;--glow:var(--line)}
+:root[data-look=office]{--bg:#2b2e33;--ink:#eceae6;--num:#f3f1ec;--line:#c9d3dc;--soft:#a9adb3}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+main{max-width:920px;margin:0 auto;padding:clamp(4px,3vh,24px) clamp(20px,5vw,48px) 60px;position:relative}
+h1,h2,p,dl,dd{margin:0;font-weight:400}
+.big,h2{font-family:"Cadenza Serif","Noto Serif",Georgia,serif;font-weight:400;font-style:italic}
+button,select,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;min-height:44px;cursor:pointer;text-underline-offset:5px;text-decoration-thickness:1px}
+.act,.track,.thumb,#nav,#power,#testNav{position:relative;border-radius:99px}
+.track{display:inline-flex;padding:3px}
+.track button{position:relative;z-index:1;color:var(--soft);transition:color .3s}.track button:hover,.track button[aria-pressed=true]{color:var(--ink)}
+.act{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 21px;font-size:15px;font-weight:500;line-height:1;white-space:nowrap;user-select:none;-webkit-user-select:none}
+.act.small{min-height:34px;padding:0 16px;font-size:14px}
+.act.danger{color:var(--bad)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.link{min-height:0;text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--line);outline-offset:3px}
+.soft{color:var(--soft)}
+header{display:flex;align-items:center;gap:10px}#nav,#power,#testNav{padding:0 14px;min-height:36px}
+header h1{font-size:16px;font-weight:600;flex:1}
+#looks button{width:42px;height:32px;min-height:0;display:grid;place-items:center}
+#looks svg{width:19px;height:19px;pointer-events:none;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#looks [aria-pressed=true] .body{fill:currentColor}
+.lead{display:flex;align-items:end;gap:36px;padding:26px 0 20px}
+.big{font-size:clamp(110px,20vw,180px);line-height:.8;letter-spacing:-.02em;color:var(--num);text-shadow:0 0 .16em var(--halo)}
+#chart{display:block;width:100%;height:150px;overflow:visible}#chart text{font-size:13px;fill:var(--soft)}
+.ranges{display:flex;gap:12px;align-items:center;margin-top:10px}.ranges .track button{padding:0 17px;min-height:32px}
+dl{margin-top:30px}
+dl>div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:6px 28px;border-top:1px solid var(--rule);padding:16px 0}
+dl>div:first-child{border-top-color:var(--ink)}
+dt{font-weight:600;padding-top:6px}dd .row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;min-height:36px}dd .row+.row,dd .acts{margin-top:8px}
+dd p{font-size:14px;color:var(--soft);margin-top:6px;max-width:36em}
+@media(max-width:620px){header{flex-wrap:wrap}header h1{flex:1 0 100%}dl>div{grid-template-columns:1fr}.lead{flex-direction:column;align-items:start;gap:16px}}
+</style>
+<link rel="stylesheet" href="../skills/liquid-glass-css/glass/liquid-glass.css">
+<style>
+/* ---------- the only styles Cadenza would add ---------- */
+:root{--lg-ink:var(--ink);--lg-accent:var(--glow);--lg-focus:var(--line)}
+:root[data-look=signature]{--lg-menu-tint:rgba(10,10,44,.7);--lg-solid:#1a1a40}
+:root[data-look=office]{--lg-menu-tint:rgba(38,41,46,.72);--lg-solid:#3b3f46}
+:root[data-look=facade]{--lg-menu-tint:rgba(250,245,236,.76);--lg-solid:#fffaf1}
+.act.main{--lg-depth:1.4;--lg-bevel:20;--lg-dispersion:1;--lg-tint:color-mix(in srgb,var(--glow) 24%,transparent)}
+#looks .lg-lens{--lg-zoom:1.25}
+.thumb{display:none}
+/* ---------- the demo's own backdrop: two of the theme's colours, folded ---------- */
+#scene{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+#scene svg{position:absolute;inset:0;width:100%;height:100%}
+:root{--f1:#2a1f7a;--f2:#0b0b34;--f3:#7fd6d6;--f4:#141450}
+:root[data-look=facade]{--f1:#fffaf0;--f2:#dcc9ab;--f3:#c79a63;--f4:#f6ecdb}
+:root[data-look=office]{--f1:#566270;--f2:#22252a;--f3:#d9a673;--f4:#3a4048}
+.bar{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;font-size:14px;padding:14px 0;margin-bottom:22px;border-bottom:1px solid var(--rule)}
+.bar label{display:flex;gap:8px;align-items:center}.bar input{margin:0}
+h2{font-size:30px;margin:44px 0 16px}.set{display:flex;flex-wrap:wrap;gap:22px 26px;align-items:center}
+.with{display:grid;gap:18px;justify-items:start;font-size:14px}.sky button{min-width:58px;min-height:44px;padding:0}.sky .rays{transform:none}.sky [aria-checked=true] .body{fill:currentColor}.night .lg-tabs{margin-top:10px}
+.big1{min-height:58px;padding:0 38px;font-size:17px}.card{display:grid;gap:4px;padding:22px 26px;border-radius:26px;max-width:320px}
+#log{font:13px/1.5 ui-monospace,Menlo,monospace;color:var(--soft);min-height:20px;margin-top:18px}
+</style>
+</head>
+<body>
+<div id="scene" aria-hidden="true"><svg viewBox="0 0 1000 1000" preserveAspectRatio="none">
+  <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--f1)"/><stop offset="1" style="stop-color:var(--f2)"/></linearGradient>
+  <linearGradient id="g2" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" style="stop-color:var(--f3)"/><stop offset=".42" style="stop-color:var(--f1)"/><stop offset="1" style="stop-color:var(--f2)"/></linearGradient>
+  <linearGradient id="g3" x1="1" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--f4)"/><stop offset="1" style="stop-color:var(--f3)"/></linearGradient></defs>
+  <rect width="1000" height="1000" fill="url(#g1)"/>
+  <path d="M620 0C520 180 760 300 640 480S300 640 380 1000H1000V0Z" fill="url(#g2)"/>
+  <path d="M0 560C180 520 210 700 330 740S420 900 380 1000H0Z" fill="url(#g3)" opacity=".7"/>
+</svg></div>
+<main>
+<div class="bar" id="bar">
+  <strong>Demo</strong>
+  <label><input type="checkbox" id="folds" checked> Folded backdrop</label>
+  <label><input type="checkbox" id="heldBox"> Hold every lens</label>
+  <label><input type="checkbox" data-html="lgMotion:reduced"> Reduce motion</label>
+  <label><input type="checkbox" data-html="lgTransparency:reduced"> Reduce transparency</label>
+  <label><input type="checkbox" data-html="lgContrast:more"> More contrast</label>
+</div>
+<header>
+  <h1>Cadenza</h1>
+  <select id="language" aria-label="Language" data-lg="select"><option value="en">English</option><option value="nl">Dutch</option><option value="fr">French</option><option value="de">German</option><option value="es">Spanish</option><option value="zh">Chinese</option></select>
+  <div id="looks" class="track" role="group" aria-label="Theme" data-lg="track" data-lg-ring><span class="thumb"><i></i></span><button data-look="facade" aria-label="Facade, light" title="Facade"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="body" cx="12" cy="12" r="4.4"/><path class="rays" d="M12 2.4v2M12 19.6v2M2.4 12h2M19.6 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M5.2 18.8l1.4-1.4M17.4 6.6l1.4-1.4"/></svg></button><button data-look="office" aria-label="Office, dusk" title="Office"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="body" d="M7 16.5a5 5 0 0 1 10 0z"/><path d="M2.5 16.5h19M7 20.2h10"/><path class="rays" d="M12 6v2M4.6 9.6l1.4 1.4M19.4 9.6L18 11"/></svg></button><button data-look="signature" aria-label="Signature, midnight" title="Signature"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="body" d="M20 14.4A8.4 8.4 0 0 1 9.6 4 8.4 8.4 0 1 0 20 14.4z"/></svg></button></div>
+  <button id="power" role="switch" aria-checked="true" aria-label="Counting, press to pause" data-lg="button">Counting</button>
+  <button id="testNav" data-lg="button">Test</button>
+  <button id="nav" data-lg="button">Settings</button>
+</header>
+<section>
+  <div class="lead"><div class="big">72</div><div><p>raw words per minute</p><p class="soft">8 faster than your starting point of 64, over the last 30 days.</p></div></div>
+  <svg id="chart" viewBox="0 0 800 150" preserveAspectRatio="none" role="img" aria-label="Speed over 30 days"><path d="M0 120C60 110 90 60 150 78S240 120 300 84 380 30 440 52 540 100 600 60 720 20 800 34" fill="none" stroke="var(--line)" stroke-width="2.5" vector-effect="non-scaling-stroke"/><path d="M0 128H800" stroke="var(--rule)" vector-effect="non-scaling-stroke"/></svg>
+  <div class="ranges" id="ranges"><div class="track" id="rangeTrack" data-lg="track"><span class="thumb"><i></i></span><button data-r="today" aria-pressed="false">Today</button><button data-r="month" aria-pressed="true">30 days</button><button data-r="year" aria-pressed="false">Year</button></div><span class="soft">Drag the lens, or click</span></div>
+</section>
+<dl>
+  <div><dt>Segments</dt><dd><div class="row">Count <select id="minimum" aria-label="Which segments count" data-lg="select"><option value="0">every segment</option><option value="1">only segments longer than 1 second</option><option value="2">only segments longer than 2 seconds</option><option value="5">only segments longer than 5 seconds</option><option value="10">only segments longer than 10 seconds</option><option value="30">only segments longer than 30 seconds</option></select></div><p>Applies to your whole history, so you can switch back and forth.</p></dd></div>
+  <div><dt>Starting point</dt><dd><div class="acts"><button class="act small" data-lg="button">30-second test</button><button class="act small" data-lg="button">60-second test</button></div><p>Raw speed. For accuracy, <button class="link" id="toTest">take a typing test</button>.</p></dd></div>
+  <div><dt>Theme</dt><dd><div class="row"><select id="theme" aria-label="Theme" data-lg="select"><option value="facade">Facade, light</option><option value="office">Office, dark</option><option value="signature">Signature, midnight</option><option value="auto">Match the system</option><option value="custom" disabled>Custom colors</option></select></div></dd></div>
+  <div><dt>Language</dt><dd><div class="row">Count typing as <select id="countAs" aria-label="Count typing as" data-lg="select"><option value="auto">the keyboard’s input source</option><option value="en">English</option><option value="nl">Dutch</option><option value="fr">French</option><option value="de">German</option><option value="es">Spanish</option><option value="pt">Portuguese</option><option value="it">Italian</option><option value="zh">Chinese</option><option value="ja">Japanese</option><option value="ko">Korean</option></select></div><p>Each language keeps its own history, pause limit and starting point. Five keystrokes make a word, so Chinese input is measured in keystrokes, not characters.</p></dd></div>
+  <div><dt>On your Mac</dt><dd><div class="row">Menu bar shows <select id="menuShows" aria-label="Menu bar shows" data-lg="select"><option value="pace">current pace</option><option value="today">today’s average</option><option value="icon">only the icon</option></select></div><div class="row">Its number is set in <select id="menuFont" aria-label="Menu bar font" data-lg="select"><option value="serif">Noto Serif italic</option><option value="system">San Francisco</option></select></div></dd></div>
+  <div><dt>Your data</dt><dd><div class="acts"><button class="act main" id="allow" data-lg="button">Open System Settings</button><button class="act" data-lg="button">Relaunch</button><button class="act small danger" id="erase" data-lg="button">Erase everything</button></div></dd></div>
+</dl>
+<h2>The rest of the set</h2>
+<div class="set">
+  <button class="lg-button" id="more" aria-label="More actions">Actions</button>
+  <button class="lg-button lg-round lg-strong" aria-label="Add" data-lg="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button class="lg-button" disabled data-lg="button">Disabled</button>
+  <input type="range" id="volume" min="0" max="100" value="55" aria-label="Volume" data-lg="slider">
+  <input type="checkbox" id="sync" checked aria-label="Sync" data-lg="toggle">
+  <input type="checkbox" id="quiet" aria-label="Quiet" data-lg="toggle">
+</div>
+<div class="set" style="margin-top:26px">
+  <div class="lg-tabs" id="tabs" role="tablist" aria-label="Sections" data-lg="track">
+    <button role="tab" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</button>
+    <button role="tab" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-8M21 19H3"/></svg>History</button>
+    <button role="tab" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9.200A4.200 4.200 0 0 1 12 7.500 4.200 4.200 0 0 1 20 9.200C20 15 12 20 12 20z"/></svg>Saved</button>
+    <button role="tab" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.500" r="4"/><path d="M4.500 20c1-4 4-5.500 7.500-5.500s6.500 1.500 7.500 5.500"/></svg>Profile</button>
+  </div>
+</div>
+<h2>Theme switch, two versions</h2>
+<div class="set"><div class="with"><span class="soft">With the ring</span><div class="lg-tabs sky" id="skyRing" role="radiogroup" aria-label="Appearance, with the ring" data-lg="track" data-lg-ring><button role="radio" aria-checked="true" aria-label="Light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="body" cx="12" cy="12" r="4.4"/><path class="rays" d="M12 2.4v2M12 19.6v2M2.4 12h2M19.6 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M5.2 18.8l1.4-1.4M17.4 6.6l1.4-1.4"/></svg></button><button role="radio" aria-checked="false" aria-label="Dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="body" d="M19.500 14.200A8 8 0 0 1 9.800 4.500 8 8 0 1 0 19.500 14.200z"/></svg></button></div></div><div class="with"><span class="soft">Without</span><div class="lg-tabs sky" id="skyPlain" role="radiogroup" aria-label="Appearance, without the ring" data-lg="track"><button role="radio" aria-checked="true" aria-label="Light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="body" cx="12" cy="12" r="4.4"/><path class="rays" d="M12 2.4v2M12 19.6v2M2.4 12h2M19.6 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M5.2 18.8l1.4-1.4M17.4 6.6l1.4-1.4"/></svg></button><button role="radio" aria-checked="false" aria-label="Dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="body" d="M19.500 14.200A8 8 0 0 1 9.800 4.500 8 8 0 1 0 19.500 14.200z"/></svg></button></div></div></div>
+<h2>Night glow</h2>
+<div class="set night"><div class="lg-tabs" id="neon" role="tablist" aria-label="Neon lens" data-lg="track" data-lg-neon>
+    <button role="tab" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</button>
+    <button role="tab" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-8M21 19H3"/></svg>History</button>
+    <button role="tab" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9.200A4.200 4.200 0 0 1 12 7.500 4.200 4.200 0 0 1 20 9.200C20 15 12 20 12 20z"/></svg>Saved</button>
+    <button role="tab" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.500" r="4"/><path d="M4.500 20c1-4 4-5.500 7.500-5.500s6.500 1.500 7.500 5.500"/></svg>Profile</button>
+  </div>
+<div class="lg-tabs" id="wave" role="tablist" aria-label="Neon wave" data-lg="track" data-lg-neon="wave">
+    <button role="tab" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</button>
+    <button role="tab" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-8M21 19H3"/></svg>History</button>
+    <button role="tab" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9.200A4.200 4.200 0 0 1 12 7.500 4.200 4.200 0 0 1 20 9.200C20 15 12 20 12 20z"/></svg>Saved</button>
+    <button role="tab" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.500" r="4"/><path d="M4.500 20c1-4 4-5.500 7.500-5.500s6.500 1.500 7.500 5.500"/></svg>Profile</button>
+  </div>
+</div>
+<h2>Light that follows the pointer</h2>
+<div class="set" id="lit" data-lg-light>
+  <button class="lg-button big1" data-lg="button">Explore</button>
+  <button class="lg-button lg-round lg-strong" aria-label="Add a second" data-lg="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+  <div class="card" data-lg="pane"><strong>Clear panel</strong><span class="soft">Move the pointer over it, or just past its edge.</span></div>
+</div>
+<div id="log" role="status"></div>
+</main>
+<script src="../skills/liquid-glass-css/glass/liquid-glass.js"></script>
+<script>
+const $ = id => document.getElementById(id), root = document.documentElement, log = t => { $('log').textContent = t; (window.events ||= []).push(t); };
+const ask = new URLSearchParams(location.search);
+if (ask.get('engine')) LiquidGlass.engine = ask.get('engine');       // ?engine=copy shows WebKit's method in Chrome
+function look(l) {
+  if (l === 'auto') l = matchMedia('(prefers-color-scheme: dark)').matches ? 'signature' : 'facade';
+  root.dataset.look = l; root.dataset.lgTone = l === 'facade' ? 'light' : 'dark'; $('theme').value = l;
+  for (const b of $('looks').querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.look === l);
+}
+look(ask.get('look') || 'signature');
+if (ask.has('plain')) { $('scene').hidden = true; $('folds').checked = false; }
+for (const b of $('looks').querySelectorAll('button')) b.onclick = () => { look(b.dataset.look); log('look ' + b.dataset.look); };
+for (const b of $('rangeTrack').querySelectorAll('button')) b.onclick = () => { for (const o of $('rangeTrack').querySelectorAll('button')) o.setAttribute('aria-pressed', o === b); log('range ' + b.dataset.r); };
+for (const b of $('tabs').children) if (b.matches('button')) b.onclick = () => { for (const o of $('tabs').querySelectorAll('button')) o.setAttribute('aria-selected', o === b); log('tab ' + b.textContent.trim()); };
+for (const s of document.querySelectorAll('select')) s.onchange = e => log(`change #${s.id} = ${e.target.value}`);
+$('theme').onchange = e => { look(e.target.value); log('change #theme = ' + e.target.value); };
+$('power').onclick = () => { const on = $('power').getAttribute('aria-checked') !== 'true'; $('power').textContent = on ? 'Counting' : 'Paused'; $('power').setAttribute('aria-checked', on); log('power ' + on); };
+for (const b of document.querySelectorAll('.act,#nav,#testNav,#toTest')) b.onclick = () => log('click ' + b.textContent.trim());
+for (const id of ['neon', 'wave', 'skyRing', 'skyPlain']) for (const b of $(id).querySelectorAll('button')) b.onclick = () => { const k = b.hasAttribute('aria-checked') ? 'aria-checked' : 'aria-selected'; for (const o of $(id).querySelectorAll('button')) o.setAttribute(k, o === b); log(id + ' ' + (b.getAttribute('aria-label') || b.textContent.trim())); };
+$('volume').oninput = e => log('volume ' + e.target.value); for (const id of ['sync', 'quiet']) $(id).onchange = e => log(id + ' ' + e.target.checked);
+$('folds').onchange = e => { $('scene').hidden = !e.target.checked; };
+$('heldBox').onchange = e => { root.toggleAttribute('data-lg-held', e.target.checked); };
+for (const b of document.querySelectorAll('[data-html]')) b.onchange = () => { const [k, v] = b.dataset.html.split(':'); b.checked ? root.dataset[k] = v : delete root.dataset[k]; };
+LiquidGlass.start();
+LiquidGlass.menu($('more'), [{ label: 'Copy the number', action: () => log('action copy') }, { label: 'Export history', action: () => log('action export') }, { label: 'Print', disabled: true }, { label: 'Erase today', separator: true, action: () => log('action erase') }]);
+if (ask.has('held')) { $('heldBox').checked = true; root.setAttribute('data-lg-held', ''); }
+</script>
+</body>
+</html>
