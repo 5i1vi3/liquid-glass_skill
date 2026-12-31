@@ -24,7 +24,7 @@ Start a new Claude Code session afterwards. The skills are links to this folder,
 
 ## Use
 
-Type the skill's name, then what you want:
+Type the skill's name, then what you want, eg:
 
 ```text
 /liquid-glass-css make the buttons and menus on this page clear glass, with a violet rim
@@ -49,13 +49,13 @@ The smaller Swift skills use files from `liquid-glass-swift`, so install them to
 
 ## Requirements
 
-- **Web:** plain CSS and JavaScript, with no dependencies or build step. Chrome bends the live page; Safari bends a copy of it. Written for Safari 16.1 and later, but not yet tested on Safari 16 to 18.
-- **Swift:** iOS 17 or macOS 14 and later, and Apple's Metal Toolchain (`xcodebuild -downloadComponent MetalToolchain`, about 840 MB).
+- **Web**: plain CSS and JavaScript, with no dependencies or build step. Chrome bends the live page; Safari bends a copy of it. Written for Safari 16.1 and later, but not yet tested on Safari 16 to 18.
+- **Swift**: iOS 17 or macOS 14 and later, and Apple's Metal Toolchain (`xcodebuild -downloadComponent MetalToolchain`, about 840 MB).
 
 ## Without Claude
 
-- **Web:** copy the two files in `skills/liquid-glass-css/glass/`. Every control is listed in [controls.md](skills/liquid-glass-css/references/controls.md).
-- **Swift:** run `skills/liquid-glass-swift/scripts/add.sh <app source folder>` to copy in CrystalKit.
+- **Web**: copy the two files in `skills/liquid-glass-css/glass/`. Every control is listed in [controls.md](skills/liquid-glass-css/references/controls.md).
+- **Swift**: run `skills/liquid-glass-swift/scripts/add.sh <app source folder>` to copy in CrystalKit.
 
 ## Demos
 
